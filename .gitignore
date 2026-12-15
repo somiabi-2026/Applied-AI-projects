@@ -1,0 +1,21 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE settings
+.vscode/
+.idea/
+*.swp
+
+# Local config and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies, logs, caches
+node_modules/
+*.log
+.cache/
+__pycache__/
+.venv/

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <span class="brand-name">Movie Finder</span>
+      </div>
+      <h1>Find your next <span class="accent">favourite show</span></h1>
+      <p class="tagline">Search thousands of titles from the TVmaze database, then narrow them down with filters.</p>
+    </div>
+  </header>
+
+  <div class="search-bar">
+    <form id="search-form" class="search" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search-input" type="search" placeholder="Search titles, e.g. Breaking Bad" autocomplete="off" aria-label="Search titles">
+      <button type="submit">Search</button>
+    </form>
+    <button id="filters-toggle" class="filters-toggle" type="button" aria-expanded="false" aria-controls="filters">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      <span class="toggle-text">Filters</span> <span id="filter-count" class="badge" hidden></span>
+    </button>
+  </div>
+
+  <div class="layout">
+    <aside id="filters" class="filters" aria-label="Filters">
+      <div class="filters-head">
+        <h2>Filters</h2>
+        <button id="clear-filters" class="link-btn" type="button">Clear all</button>
+      </div>
+
+      <div class="filter-group">
+        <label for="sort">Sort by</label>
+        <select id="sort">
+          <option value="relevance">Best match</option>
+          <option value="rating">Highest rated</option>
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="name">A – Z</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <div class="label-row">
+          <label for="min-rating">Minimum rating</label>
+          <span id="min-rating-value" class="value">Any</span>
+        </div>
+        <input id="min-rating" type="range" min="0" max="9" step="0.5" value="0">
+      </div>
+
+      <div class="filter-group">
+        <span class="label">Status</span>
+        <div class="segmented" role="radiogroup" aria-label="Status">
+          <label><input type="radio" name="status" value="all" checked><span>All</span></label>
+          <label><input type="radio" name="status" value="Running"><span>Running</span></label>
+          <label><input type="radio" name="status" value="Ended"><span>Ended</span></label>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="label">Premiered</span>
+        <div class="year-range">
+          <input id="year-from" type="number" inputmode="numeric" placeholder="From" min="1900" max="2100" aria-label="From year">
+          <span aria-hidden="true">–</span>
+          <input id="year-to" type="number" inputmode="numeric" placeholder="To" min="1900" max="2100" aria-label="To year">
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label for="language">Language</label>
+        <select id="language"><option value="all">All languages</option></select>
+      </div>
+
+      <div class="filter-group">
+        <span class="label">Genres</span>
+        <div id="genres" class="chips"></div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="results-head">
+        <h2 id="results-title">Popular shows</h2>
+        <p id="status" class="status" aria-live="polite"></p>
+      </div>
+      <section id="results" class="results"></section>
+      <div class="more-wrap"><button id="show-more" class="ghost-btn" type="button" hidden>Show more</button></div>
+    </main>
+  </div>
+
+  <dialog id="details" class="details">
+    <button class="close" id="close-details" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="details-body"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    Data from <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener">TVmaze API</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

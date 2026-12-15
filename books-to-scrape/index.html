@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">B</span> Book Finder</div>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search titles, e.g. Sherlock" autocomplete="off" aria-label="Search titles">
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="filters" aria-label="Filters">
+      <div class="filters-head">
+        <h2>Filters</h2>
+        <button id="clear" class="link-btn" type="button">Clear all</button>
+      </div>
+
+      <label class="field">Sort by
+        <select id="sort">
+          <option value="title.asc">Title A–Z</option>
+          <option value="price_incl_tax.asc,title.asc">Price: low to high</option>
+          <option value="price_incl_tax.desc,title.asc">Price: high to low</option>
+          <option value="rating.desc,title.asc">Rating: best first</option>
+          <option value="stock_count.desc,title.asc">Most in stock</option>
+        </select>
+      </label>
+
+      <label class="field">Category
+        <select id="category"><option value="">All categories</option></select>
+      </label>
+
+      <div class="field">Minimum rating
+        <div id="rating" class="stars-filter" role="radiogroup" aria-label="Minimum rating">
+          <button type="button" data-r="0" class="active">Any</button>
+          <button type="button" data-r="1">1★</button>
+          <button type="button" data-r="2">2★</button>
+          <button type="button" data-r="3">3★</button>
+          <button type="button" data-r="4">4★</button>
+          <button type="button" data-r="5">5★</button>
+        </div>
+      </div>
+
+      <div class="field">Price (£, incl. tax)
+        <div class="range">
+          <input id="minPrice" type="number" min="0" step="1" placeholder="Min" aria-label="Minimum price">
+          <span>–</span>
+          <input id="maxPrice" type="number" min="0" step="1" placeholder="Max" aria-label="Maximum price">
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="results-head">
+        <h1 id="title">All books</h1>
+        <span id="count" class="muted"></span>
+      </div>
+      <div id="error" class="error hidden" role="alert"></div>
+      <div id="grid" class="grid" aria-live="polite"></div>
+      <nav class="pager" aria-label="Pages">
+        <button id="prev" type="button">← Previous</button>
+        <span id="page" class="muted"></span>
+        <button id="next" type="button">Next →</button>
+      </nav>
+    </main>
+  </div>
+
+  <dialog id="details" class="details"></dialog>
+
+  <footer class="muted">Data scraped from <a href="https://books.toscrape.com/" target="_blank" rel="noopener">books.toscrape.com</a> and stored in Supabase.</footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

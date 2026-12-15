@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="bg" class="bg"></div>
+  <div class="overlay"></div>
+
+  <!-- Onboarding (F1) -->
+  <section id="onboarding" class="onboarding hidden">
+    <h1>Hello, what's your name?</h1>
+    <input id="name-input" class="line-input" type="text" maxlength="40" autocomplete="off" aria-label="Your name">
+  </section>
+
+  <!-- Main -->
+  <main id="main" class="center hidden">
+    <div id="clock" class="clock" aria-live="off">--:--</div>
+    <div id="ampm" class="ampm"></div>
+    <h1 class="greeting"><span id="greeting-text">Good morning</span>, <span id="name" class="name" title="Double-click to edit">friend</span>.</h1>
+
+    <!-- F2 Daily focus -->
+    <section id="focus" class="focus">
+      <div id="focus-prompt">
+        <h2>What is your main focus for today?</h2>
+        <input id="focus-input" class="line-input" type="text" maxlength="120" autocomplete="off" aria-label="Main focus for today">
+      </div>
+      <div id="focus-display" class="hidden">
+        <div class="focus-label">TODAY</div>
+        <div class="focus-row">
+          <input id="focus-check" type="checkbox" aria-label="Mark focus done">
+          <span id="focus-text" class="focus-text"></span>
+          <button id="focus-clear" class="icon-btn" aria-label="Clear focus" title="Clear">&times;</button>
+        </div>
+        <div id="focus-praise" class="praise"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- F5 Quote -->
+  <footer id="quote" class="quote hidden">
+    <p id="quote-text"></p>
+    <p id="quote-author" class="quote-author"></p>
+  </footer>
+
+  <!-- Bottom-left: settings + photo refresh -->
+  <div class="corner left">
+    <button id="settings-btn" class="icon-btn big" aria-label="Settings" title="Settings">&#9881;</button>
+    <button id="photo-btn" class="icon-btn big" aria-label="New photo" title="New photo">&#8635;</button>
+  </div>
+
+  <!-- F3 Todo toggle -->
+  <div class="corner right">
+    <button id="todo-btn" class="text-btn">Todo</button>
+  </div>
+
+  <!-- F3 Todo panel -->
+  <aside id="todo-panel" class="panel todo-panel hidden" aria-label="Todo list">
+    <header><span>Todo</span><span id="todo-count" class="muted"></span></header>
+    <ul id="todo-list" class="todo-list"></ul>
+    <p id="todo-empty" class="muted empty">No todos yet — add one below.</p>
+    <input id="todo-input" class="panel-input" type="text" maxlength="200" placeholder="New todo" autocomplete="off" aria-label="New todo">
+  </aside>
+
+  <!-- Settings panel -->
+  <aside id="settings-panel" class="panel settings-panel hidden" aria-label="Settings">
+    <header><span>Settings</span></header>
+    <label class="row">Name <input id="set-name" class="panel-input small" type="text" maxlength="40"></label>
+    <label class="row">24-hour clock <input id="set-24h" type="checkbox"></label>
+    <div class="muted section-title">Show</div>
+    <label class="row">Focus <input id="set-focus" type="checkbox"></label>
+    <label class="row">Todo <input id="set-todo" type="checkbox"></label>
+    <label class="row">Quote <input id="set-quote" type="checkbox"></label>
+    <label class="row">Photo <input id="set-photo" type="checkbox"></label>
+  </aside>
+
+  <script src="quotes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
